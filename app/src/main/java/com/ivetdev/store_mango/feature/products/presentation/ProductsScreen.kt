@@ -1,6 +1,7 @@
 
 package com.ivetdev.store_mango.feature.products.presentation
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -37,8 +38,9 @@ import java.text.NumberFormat
 
 @Composable
 fun ProductsScreen(
-    viewModel: ProductsViewModel
-) {
+    viewModel: ProductsViewModel,
+    onProductClick: (Int) -> Unit
+){
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     var searchQuery by rememberSaveable {
@@ -131,7 +133,8 @@ fun ProductsScreen(
                         )
                     } else {
                         ProductGrid(
-                            products = filteredProducts
+                            products = filteredProducts,
+                            onProductClick = onProductClick
                         )
                     }
                 }
@@ -142,7 +145,8 @@ fun ProductsScreen(
 
 @Composable
 private fun ProductGrid(
-    products: List<Product>
+    products: List<Product>,
+    onProductClick: (Int) -> Unit
 ) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
@@ -162,7 +166,11 @@ private fun ProductGrid(
                     .format(product.price),
                 isFavorite = false,
                 onFavoriteClick = {},
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable {
+                        onProductClick(product.id)
+                    }
             ) {
                 AsyncImage(
                     model = product.imageUrl,

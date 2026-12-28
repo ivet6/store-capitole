@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.ViewModelProvider
+import com.ivetdev.store_mango.feature.navigation.AppNavigation
 import com.ivetdev.store_mango.feature.products.presentation.ProductsScreen
 import com.ivetdev.store_mango.feature.products.presentation.ProductsViewModel
 import com.ivetdev.store_mango.feature.products.presentation.ProductsViewModelFactory
@@ -33,7 +34,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             StoremangoTheme {
-                ProductsScreen(
+                AppNavigation(
                     viewModel = productsViewModel
                 )
             }

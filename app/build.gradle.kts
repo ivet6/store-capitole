@@ -61,21 +61,22 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.okhttp.logging)
 
-// Serialization
+    // Serialization
     implementation(libs.kotlinx.serialization.json)
 
-// Lifecycle - MVVM
+    // Lifecycle - MVVM
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.androidx.lifecycle.runtime.compose)
-
-// Coroutines
+        implementation(libs.androidx.lifecycle.runtime.compose)
+    // Navigation
+    implementation(libs.androidx.navigation.compose)
+    // Coroutines
     implementation(libs.kotlinx.coroutines.android)
 
-// Images - Coil 3
+    // Images - Coil 3
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
 
-// Unit Testing
+    // Unit Testing
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
 }
