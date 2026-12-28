@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.ivetdev.store_mango.R
 import com.ivetdev.store_mango.feature.products.domain.model.Product
+import com.ivetdev.store_mango.ui.components.FavoriteButton
 import java.text.NumberFormat
 
 /**
@@ -44,6 +45,8 @@ import java.text.NumberFormat
 @Composable
 fun ProductDetailScreen(
     product: Product,
+    isFavorite: Boolean,
+    onFavoriteClick: () -> Unit,
     onBackClick: () -> Unit
 ) {
     Scaffold(
@@ -64,6 +67,12 @@ fun ProductDetailScreen(
                             )
                         )
                     }
+                },
+                actions = {
+                    FavoriteButton(
+                        isFavorite = isFavorite,
+                        onClick = onFavoriteClick
+                    )
                 }
             )
         }

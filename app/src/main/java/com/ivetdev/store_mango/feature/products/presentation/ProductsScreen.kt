@@ -3,6 +3,7 @@ package com.ivetdev.store_mango.feature.products.presentation
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -40,8 +41,9 @@ import java.text.NumberFormat
 fun ProductsScreen(
     viewModel: ProductsViewModel,
     onProductClick: (Int) -> Unit
-){
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val favoriteIds by viewModel.favoriteIds.collectAsStateWithLifecycle()
 
     var searchQuery by rememberSaveable {
         mutableStateOf("")
@@ -63,7 +65,7 @@ fun ProductsScreen(
         }
     ) { innerPadding ->
 
-        androidx.compose.foundation.layout.Column(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
@@ -134,7 +136,9 @@ fun ProductsScreen(
                     } else {
                         ProductGrid(
                             products = filteredProducts,
-                            onProductClick = onProductClick
+                            favoriteIds = favoriteIds,
+                            onProductClick = onProductClick,
+                            onFavoriteClick = viewModel::toggleFavorite
                         )
                     }
                 }
@@ -146,7 +150,9 @@ fun ProductsScreen(
 @Composable
 private fun ProductGrid(
     products: List<Product>,
-    onProductClick: (Int) -> Unit
+    favoriteIds: Set<Int>,
+    onProductClick: (Int) -> Unit,
+    onFavoriteClick: (Int) -> Unit
 ) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
@@ -164,8 +170,10 @@ private fun ProductGrid(
                 title = product.title,
                 price = NumberFormat.getCurrencyInstance()
                     .format(product.price),
-                isFavorite = false,
-                onFavoriteClick = {},
+                isFavorite = product.id in favoriteIds,
+                onFavoriteClick = {
+                    onFavoriteClick(product.id)
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable {

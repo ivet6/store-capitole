@@ -29,6 +29,9 @@ fun AppNavigation(
 ) {
     val navController = rememberNavController()
 
+    // Observe favorite IDs shared by all product screens.
+    val favoriteIds = viewModel.favoriteIds.collectAsState().value
+
     NavHost(
         navController = navController,
         startDestination = Screen.Products.route
@@ -70,6 +73,10 @@ fun AppNavigation(
             if (product != null) {
                 ProductDetailScreen(
                     product = product,
+                    isFavorite = product.id in favoriteIds,
+                    onFavoriteClick = {
+                        viewModel.toggleFavorite(product.id)
+                    },
                     onBackClick = {
                         navController.popBackStack()
                     }

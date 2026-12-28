@@ -72,6 +72,9 @@ dependencies {
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)
 
+    // Datastore
+    implementation(libs.androidx.datastore.preferences)
+
     // Images - Coil 3
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
@@ -79,4 +82,5 @@ dependencies {
     // Unit Testing
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+    androidTestImplementation(libs.androidx.test.runner)
 }

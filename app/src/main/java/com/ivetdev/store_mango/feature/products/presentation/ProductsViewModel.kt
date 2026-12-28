@@ -1,45 +1,41 @@
-
 package com.ivetdev.store_mango.feature.products.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.ivetdev.store_mango.feature.products.domain.model.Product
 import com.ivetdev.store_mango.feature.products.domain.usecase.GetProductsUseCase
+import com.ivetdev.store_mango.feature.products.domain.usecase.ObserveFavoriteIdsUseCase
+import com.ivetdev.store_mango.feature.products.domain.usecase.ToggleFavoriteUseCase
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 /**
- * ViewModel responsible for managing the products screen state.
- *
- * Retrieves products through GetProductsUseCase and exposes
- * the resulting UI state using StateFlow.
- *
- * @property getProductsUseCase Use case used to retrieve products.
+ * Manages product data and favorite products state.
  */
 class ProductsViewModel(
-    private val getProductsUseCase: GetProductsUseCase
+    private val getProductsUseCase: GetProductsUseCase,
+    private val observeFavoriteIdsUseCase: ObserveFavoriteIdsUseCase,
+    private val toggleFavoriteUseCase: ToggleFavoriteUseCase
 ) : ViewModel() {
 
     private val _uiState =
         MutableStateFlow<ProductsUiState>(ProductsUiState.Loading)
 
-    val uiState: StateFlow<ProductsUiState> =
-        _uiState.asStateFlow()
+    val uiState: StateFlow<ProductsUiState> = _uiState.asStateFlow()
+
+    private val _favoriteIds = MutableStateFlow<Set<Int>>(emptySet())
+    val favoriteIds: StateFlow<Set<Int>> = _favoriteIds.asStateFlow()
 
     init {
         loadProducts()
+        observeFavorites()
     }
 
     /**
-     * Loads products and updates the UI state according
-     * to the result of the operation.
-     *
-     * Possible results:
-     * - Loading: request in progress.
-     * - Success: products retrieved successfully.
-     * - Empty: no products returned.
-     * - Error: request failed.
+     * Loads products from the repository.
      */
     fun loadProducts() {
         viewModelScope.launch {
@@ -53,10 +49,31 @@ class ProductsViewModel(
                 } else {
                     ProductsUiState.Success(products)
                 }
-
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (exception: Exception) {
                 _uiState.value = ProductsUiState.Error
             }
+        }
+    }
+
+    /**
+     * Observes favorite product IDs from local storage.
+     */
+    private fun observeFavorites() {
+        viewModelScope.launch {
+            observeFavoriteIdsUseCase().collect { ids ->
+                _favoriteIds.value = ids
+            }
+        }
+    }
+
+    /**
+     * Adds or removes a product from favorites.
+     */
+    fun toggleFavorite(productId: Int) {
+        viewModelScope.launch {
+            toggleFavoriteUseCase(productId)
         }
     }
 }

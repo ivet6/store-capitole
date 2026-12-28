@@ -1,9 +1,15 @@
+
 package com.ivetdev.store_mango.feature.products.presentation
 
 import com.ivetdev.store_mango.feature.products.domain.model.Product
+import com.ivetdev.store_mango.feature.products.domain.repository.FavoritesRepository
 import com.ivetdev.store_mango.feature.products.domain.repository.ProductRepository
 import com.ivetdev.store_mango.feature.products.domain.usecase.GetProductsUseCase
+import com.ivetdev.store_mango.feature.products.domain.usecase.ObserveFavoriteIdsUseCase
+import com.ivetdev.store_mango.feature.products.domain.usecase.ToggleFavoriteUseCase
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -18,8 +24,6 @@ import org.junit.runner.Description
 
 /**
  * Replaces the Main dispatcher with a test dispatcher.
- *
- * Allows ViewModel coroutines to be controlled during unit tests.
  */
 class MainDispatcherRule(
     val testDispatcher: TestDispatcher = StandardTestDispatcher()
@@ -36,18 +40,12 @@ class MainDispatcherRule(
 
 /**
  * Unit tests for ProductsViewModel.
- *
- * Verifies that the ViewModel exposes the correct UI state
- * depending on the repository response.
  */
 class ProductsViewModelTest {
 
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    /**
-     * Fake repository used to simulate different data responses.
-     */
     private class FakeProductRepository(
         private val products: List<Product> = emptyList(),
         private val exception: Exception? = null
@@ -56,6 +54,24 @@ class ProductsViewModelTest {
         override suspend fun getProducts(): List<Product> {
             exception?.let { throw it }
             return products
+        }
+    }
+
+    /**
+     * Fake repository for testing favorite products.
+     */
+    private class FakeFavoritesRepository : FavoritesRepository {
+
+        private val favoriteIds = MutableStateFlow<Set<Int>>(emptySet())
+
+        override fun observeFavoriteIds(): Flow<Set<Int>> = favoriteIds
+
+        override suspend fun toggleFavorite(productId: Int) {
+            favoriteIds.value = if (productId in favoriteIds.value) {
+                favoriteIds.value - productId
+            } else {
+                favoriteIds.value + productId
+            }
         }
     }
 
@@ -70,17 +86,25 @@ class ProductsViewModelTest {
         ratingCount = 120
     )
 
-    /**
-     * Verifies that the initial UI state is Loading.
-     */
+    private fun createViewModel(
+        productRepository: ProductRepository = FakeProductRepository(),
+        favoritesRepository: FavoritesRepository = FakeFavoritesRepository()
+    ): ProductsViewModel {
+        return ProductsViewModel(
+            getProductsUseCase = GetProductsUseCase(productRepository),
+            observeFavoriteIdsUseCase = ObserveFavoriteIdsUseCase(
+                favoritesRepository
+            ),
+            toggleFavoriteUseCase = ToggleFavoriteUseCase(
+                favoritesRepository
+            )
+        )
+    }
+
     @Test
     fun `initial state is Loading`() = runTest(mainDispatcherRule.testDispatcher) {
         // Arrange
-        val repository = FakeProductRepository()
-        val useCase = GetProductsUseCase(repository)
-
-        // Act
-        val viewModel = ProductsViewModel(useCase)
+        val viewModel = createViewModel()
 
         // Assert
         assertEquals(
@@ -89,10 +113,6 @@ class ProductsViewModelTest {
         )
     }
 
-    /**
-     * Verifies that the UI state becomes Success
-     * when the repository returns products.
-     */
     @Test
     fun `loadProducts updates state to Success when products are returned`() =
         runTest(mainDispatcherRule.testDispatcher) {
@@ -101,8 +121,7 @@ class ProductsViewModelTest {
             val repository = FakeProductRepository(
                 products = listOf(sampleProduct)
             )
-            val useCase = GetProductsUseCase(repository)
-            val viewModel = ProductsViewModel(useCase)
+            val viewModel = createViewModel(productRepository = repository)
 
             // Act
             runCurrent()
@@ -114,18 +133,12 @@ class ProductsViewModelTest {
             )
         }
 
-    /**
-     * Verifies that the UI state becomes Empty
-     * when the repository returns no products.
-     */
     @Test
     fun `loadProducts updates state to Empty when no products are returned`() =
         runTest(mainDispatcherRule.testDispatcher) {
 
             // Arrange
-            val repository = FakeProductRepository()
-            val useCase = GetProductsUseCase(repository)
-            val viewModel = ProductsViewModel(useCase)
+            val viewModel = createViewModel()
 
             // Act
             runCurrent()
@@ -137,10 +150,6 @@ class ProductsViewModelTest {
             )
         }
 
-    /**
-     * Verifies that the UI state becomes Error
-     * when the repository throws an exception.
-     */
     @Test
     fun `loadProducts updates state to Error when repository fails`() =
         runTest(mainDispatcherRule.testDispatcher) {
@@ -149,8 +158,7 @@ class ProductsViewModelTest {
             val repository = FakeProductRepository(
                 exception = RuntimeException("Repository error")
             )
-            val useCase = GetProductsUseCase(repository)
-            val viewModel = ProductsViewModel(useCase)
+            val viewModel = createViewModel(productRepository = repository)
 
             // Act
             runCurrent()
@@ -159,6 +167,52 @@ class ProductsViewModelTest {
             assertEquals(
                 ProductsUiState.Error,
                 viewModel.uiState.value
+            )
+        }
+
+    @Test
+    fun `toggleFavorite adds product to favorite IDs`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+
+            // Arrange
+            val favoritesRepository = FakeFavoritesRepository()
+            val viewModel = createViewModel(
+                favoritesRepository = favoritesRepository
+            )
+
+            // Act
+            runCurrent()
+            viewModel.toggleFavorite(sampleProduct.id)
+            runCurrent()
+
+            // Assert
+            assertEquals(
+                setOf(sampleProduct.id),
+                viewModel.favoriteIds.value
+            )
+        }
+
+    @Test
+    fun `toggleFavorite removes product from favorite IDs`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+
+            // Arrange
+            val favoritesRepository = FakeFavoritesRepository()
+            val viewModel = createViewModel(
+                favoritesRepository = favoritesRepository
+            )
+
+            // Act
+            runCurrent()
+            viewModel.toggleFavorite(sampleProduct.id)
+            runCurrent()
+            viewModel.toggleFavorite(sampleProduct.id)
+            runCurrent()
+
+            // Assert
+            assertEquals(
+                emptySet<Int>(),
+                viewModel.favoriteIds.value
             )
         }
 }

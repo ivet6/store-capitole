@@ -1,3 +1,4 @@
+
 package com.ivetdev.store_mango
 
 import android.os.Bundle
@@ -6,7 +7,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.ViewModelProvider
 import com.ivetdev.store_mango.feature.navigation.AppNavigation
-import com.ivetdev.store_mango.feature.products.presentation.ProductsScreen
 import com.ivetdev.store_mango.feature.products.presentation.ProductsViewModel
 import com.ivetdev.store_mango.feature.products.presentation.ProductsViewModelFactory
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
@@ -24,7 +24,9 @@ class MainActivity : ComponentActivity() {
             (application as StoreMangoApplication).appContainer
 
         val factory = ProductsViewModelFactory(
-            getProductsUseCase = appContainer.getProductsUseCase
+            getProductsUseCase = appContainer.getProductsUseCase,
+            observeFavoriteIdsUseCase = appContainer.observeFavoriteIdsUseCase,
+            toggleFavoriteUseCase = appContainer.toggleFavoriteUseCase
         )
 
         productsViewModel = ViewModelProvider(
