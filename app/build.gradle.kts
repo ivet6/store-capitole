@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -54,4 +55,24 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     implementation(libs.androidx.compose.material.icons)
+
+    // Network
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.kotlinx.serialization)
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.logging)
+
+// Serialization
+    implementation(libs.kotlinx.serialization.json)
+
+// Lifecycle - MVVM
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+
+// Coroutines
+    implementation(libs.kotlinx.coroutines.android)
+
+// Images - Coil 3
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
 }
