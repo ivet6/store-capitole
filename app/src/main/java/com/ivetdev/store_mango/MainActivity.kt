@@ -9,11 +9,13 @@ import androidx.lifecycle.ViewModelProvider
 import com.ivetdev.store_mango.feature.navigation.AppNavigation
 import com.ivetdev.store_mango.feature.products.presentation.ProductsViewModel
 import com.ivetdev.store_mango.feature.products.presentation.ProductsViewModelFactory
+import com.ivetdev.store_mango.feature.products.presentation.favorites.FavoritesViewModel
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 
 class MainActivity : ComponentActivity() {
 
     private lateinit var productsViewModel: ProductsViewModel
+    private lateinit var favoritesViewModel: FavoritesViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -23,7 +25,7 @@ class MainActivity : ComponentActivity() {
         val appContainer =
             (application as StoreMangoApplication).appContainer
 
-        val factory = ProductsViewModelFactory(
+        val productsFactory = ProductsViewModelFactory(
             getProductsUseCase = appContainer.getProductsUseCase,
             observeFavoriteIdsUseCase = appContainer.observeFavoriteIdsUseCase,
             toggleFavoriteUseCase = appContainer.toggleFavoriteUseCase
@@ -31,13 +33,19 @@ class MainActivity : ComponentActivity() {
 
         productsViewModel = ViewModelProvider(
             this,
-            factory
+            productsFactory
         )[ProductsViewModel::class.java]
+
+        favoritesViewModel = ViewModelProvider(
+            this,
+            appContainer.favoritesViewModelFactory
+        )[FavoritesViewModel::class.java]
 
         setContent {
             StoremangoTheme {
                 AppNavigation(
-                    viewModel = productsViewModel
+                    viewModel = productsViewModel,
+                    favoritesViewModel = favoritesViewModel
                 )
             }
         }

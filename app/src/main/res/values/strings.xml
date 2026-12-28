@@ -29,4 +29,17 @@
     <string name="common_back">Back</string>
     <string name="product_detail_not_found_title">Product not found</string>
     <string name="product_detail_not_found_description">The selected product could not be found.</string>
+
+    <!-- Favorites -->
+    <string name="favorites_title">My favorites</string>
+    <string name="favorites_search_placeholder">Search favorites...</string>
+    <string name="favorites_loading">Loading favorites...</string>
+    <string name="favorites_empty_title">No favorites yet</string>
+    <string name="favorites_empty_message">Products you save will appear here.</string>
+    <string name="favorites_error">Unable to load favorites.</string>
+    <string name="favorites_no_results_title">No results found</string>
+    <string name="favorites_no_results_message">Try another search.</string>
+    <string name="favorite_removed">Removed from favorites</string>
+    <string name="undo">Undo</string>
+
 </resources>

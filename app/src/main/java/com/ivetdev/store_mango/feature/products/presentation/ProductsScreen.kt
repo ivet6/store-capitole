@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,7 +28,6 @@ import coil3.compose.AsyncImage
 import com.ivetdev.store_mango.R
 import com.ivetdev.store_mango.feature.products.domain.model.Product
 import com.ivetdev.store_mango.ui.components.AppTopBar
-import com.ivetdev.store_mango.ui.components.BottomBar
 import com.ivetdev.store_mango.ui.components.EmptyState
 import com.ivetdev.store_mango.ui.components.ErrorState
 import com.ivetdev.store_mango.ui.components.Loading
@@ -49,28 +47,17 @@ fun ProductsScreen(
         mutableStateOf("")
     }
 
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        contentWindowInsets = WindowInsets.safeDrawing,
-        topBar = {
-            AppTopBar(
-                title = stringResource(R.string.products_title)
-            )
-        },
-        bottomBar = {
-            BottomBar(
-                selectedItem = "Products",
-                onItemSelected = {}
-            )
-        }
-    ) { innerPadding ->
+    Column(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        AppTopBar(
+            title = stringResource(R.string.products_title)
+        )
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
         ) {
-
             SearchBar(
                 query = searchQuery,
                 onQueryChange = { searchQuery = it },
