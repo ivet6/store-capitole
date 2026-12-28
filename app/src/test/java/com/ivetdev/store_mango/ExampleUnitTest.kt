@@ -1,4 +1,4 @@
-package com.corblabs.store_mango
+package com.ivetdev.store_mango
 
 import org.junit.Test
 
