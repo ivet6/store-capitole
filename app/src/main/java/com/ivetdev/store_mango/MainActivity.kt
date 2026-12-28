@@ -4,44 +4,39 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.ViewModelProvider
+import com.ivetdev.store_mango.feature.products.presentation.ProductsScreen
+import com.ivetdev.store_mango.feature.products.presentation.ProductsViewModel
+import com.ivetdev.store_mango.feature.products.presentation.ProductsViewModelFactory
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 
 class MainActivity : ComponentActivity() {
+
+    private lateinit var productsViewModel: ProductsViewModel
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
+
+        val appContainer =
+            (application as StoreMangoApplication).appContainer
+
+        val factory = ProductsViewModelFactory(
+            getProductsUseCase = appContainer.getProductsUseCase
+        )
+
+        productsViewModel = ViewModelProvider(
+            this,
+            factory
+        )[ProductsViewModel::class.java]
+
         setContent {
             StoremangoTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                ProductsScreen(
+                    viewModel = productsViewModel
+                )
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    StoremangoTheme {
-        Greeting("Android")
     }
 }

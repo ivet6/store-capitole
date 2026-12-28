@@ -1,3 +1,4 @@
+
 package com.ivetdev.store_mango.ui.components
 
 import androidx.compose.material.icons.Icons
@@ -11,7 +12,9 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import com.ivetdev.store_mango.R
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 
 @Composable
@@ -20,15 +23,27 @@ fun BottomBar(
     onItemSelected: (String) -> Unit
 ) {
     val items = listOf(
-        Triple("Products", Icons.Outlined.Home, "Products"),
-        Triple("Favorites", Icons.Outlined.FavoriteBorder, "Favorites"),
-        Triple("Profile", Icons.Outlined.PersonOutline, "Profile")
+        Triple(
+            "Products",
+            Icons.Outlined.Home,
+            stringResource(R.string.navigation_products)
+        ),
+        Triple(
+            "Favorites",
+            Icons.Outlined.FavoriteBorder,
+            stringResource(R.string.navigation_favorites)
+        ),
+        Triple(
+            "Profile",
+            Icons.Outlined.PersonOutline,
+            stringResource(R.string.navigation_profile)
+        )
     )
 
     NavigationBar(
         containerColor = MaterialTheme.colorScheme.surface
     ) {
-        items.forEach { (label, icon, route) ->
+        items.forEach { (route, icon, label) ->
             NavigationBarItem(
                 selected = selectedItem == route,
                 onClick = { onItemSelected(route) },

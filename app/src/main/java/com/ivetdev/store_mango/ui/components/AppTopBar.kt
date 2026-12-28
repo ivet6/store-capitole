@@ -1,3 +1,4 @@
+
 package com.ivetdev.store_mango.ui.components
 
 import androidx.compose.foundation.layout.Row
@@ -12,8 +13,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.ivetdev.store_mango.R
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 
 @Composable
@@ -40,7 +43,7 @@ fun AppTopBar(
             IconButton(onClick = onSearchClick) {
                 Icon(
                     imageVector = Icons.Outlined.Search,
-                    contentDescription = "Search",
+                    contentDescription = stringResource(R.string.common_search),
                     tint = MaterialTheme.colorScheme.onSurface
                 )
             }
@@ -53,7 +56,7 @@ fun AppTopBar(
 private fun AppTopBarLightPreview() {
     StoremangoTheme(darkTheme = false) {
         AppTopBar(
-            title = "Discover",
+            title = stringResource(R.string.products_title),
             showSearch = true
         )
     }
@@ -68,7 +71,7 @@ private fun AppTopBarLightPreview() {
 private fun AppTopBarDarkPreview() {
     StoremangoTheme(darkTheme = true) {
         AppTopBar(
-            title = "Discover",
+            title = stringResource(R.string.products_title),
             showSearch = true
         )
     }
