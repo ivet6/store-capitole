@@ -12,7 +12,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import com.ivetdev.store_mango.R
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 
 @Composable
@@ -20,7 +22,7 @@ fun SearchBar(
     query: String,
     onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier,
-    placeholder: String = "Search products..."
+    placeholder: String = stringResource(R.string.products_search_hint)
 ) {
     OutlinedTextField(
         value = query,
@@ -33,7 +35,7 @@ fun SearchBar(
         leadingIcon = {
             Icon(
                 imageVector = Icons.Outlined.Search,
-                contentDescription = "Search"
+                contentDescription = stringResource(R.string.common_search)
             )
         },
         trailingIcon = {
@@ -41,7 +43,7 @@ fun SearchBar(
                 IconButton(onClick = { onQueryChange("") }) {
                     Icon(
                         imageVector = Icons.Outlined.Close,
-                        contentDescription = "Clear search"
+                        contentDescription = stringResource(R.string.common_clean_search)
                     )
                 }
             }

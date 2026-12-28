@@ -1,3 +1,32 @@
 <resources>
-    <string name="app_name">store-mango</string>
+    <!-- App -->
+    <string name="app_name">Store Mango</string>
+
+    <!-- Common -->
+    <string name="common_loading">Loading...</string>
+    <string name="common_retry">Try again</string>
+    <string name="common_clear">Clear search</string>
+    <string name="common_search">Search</string>
+    <string name="common_clean_search">Clean search</string>
+
+    <!-- Navigation -->
+    <string name="navigation_products">Products</string>
+    <string name="navigation_favorites">Favorites</string>
+    <string name="navigation_profile">Profile</string>
+
+    <!-- Products -->
+    <string name="products_title">Products</string>
+    <string name="products_search_hint">Search products...</string>
+    <string name="products_search">Search</string>
+    <string name="products_empty_title">No products found</string>
+    <string name="products_empty_description">Try another search.</string>
+    <string name="products_error_loading">Unable to load products. Please try again.</string>
+
+    <!-- Product Detail -->
+    <string name="product_detail_title">Product details</string>
+    <string name="product_detail_description">Description</string>
+    <string name="product_detail_reviews">(%1$d reviews)</string>
+    <string name="common_back">Back</string>
+    <string name="product_detail_not_found_title">Product not found</string>
+    <string name="product_detail_not_found_description">The selected product could not be found.</string>
 </resources>
