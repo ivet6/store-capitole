@@ -5,13 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "com.ivetdev.store_mango"
+    namespace = "com.ivetdev.store"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.ivetdev.store_mango"
+        applicationId = "com.ivetdev.store"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
