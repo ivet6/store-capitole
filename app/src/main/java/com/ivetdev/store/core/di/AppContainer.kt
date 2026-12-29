@@ -2,12 +2,14 @@ package com.ivetdev.store.core.di
 
 import android.content.Context
 import com.ivetdev.store.core.datastore.dataStore
+import com.ivetdev.store.core.network.NetworkModule
 import com.ivetdev.store.feature.products.data.local.FavoritesLocalDataSource
 import com.ivetdev.store.feature.products.data.repository.FavoritesRepositoryImpl
 import com.ivetdev.store.feature.products.data.repository.ProductRepositoryImpl
 import com.ivetdev.store.feature.products.domain.usecase.GetProductsUseCase
 import com.ivetdev.store.feature.products.domain.usecase.ObserveFavoriteIdsUseCase
 import com.ivetdev.store.feature.products.domain.usecase.ToggleFavoriteUseCase
+import com.ivetdev.store.feature.products.presentation.ProductsViewModelFactory
 import com.ivetdev.store.feature.products.presentation.favorites.FavoritesViewModelFactory
 import com.ivetdev.store.feature.profile.data.repository.ProfileRepositoryImpl
 import com.ivetdev.store.feature.profile.domain.usecase.GetUserProfileUseCase
@@ -16,13 +18,18 @@ import com.ivetdev.store.feature.profile.presentation.ProfileViewModelFactory
 class AppContainer(context: Context) {
 
     // Products
+    private val productApi by lazy {
+        NetworkModule.productApi
+    }
+
     private val productRepository by lazy {
-        ProductRepositoryImpl()
+        ProductRepositoryImpl(productApi)
     }
 
     val getProductsUseCase by lazy {
         GetProductsUseCase(productRepository)
     }
+
 
     // Favorites
     private val favoritesLocalDataSource by lazy {
@@ -41,6 +48,14 @@ class AppContainer(context: Context) {
         ToggleFavoriteUseCase(favoritesRepository)
     }
 
+    val productsViewModelFactory by lazy {
+        ProductsViewModelFactory(
+            getProductsUseCase = getProductsUseCase,
+            observeFavoriteIdsUseCase = observeFavoriteIdsUseCase,
+            toggleFavoriteUseCase = toggleFavoriteUseCase
+        )
+    }
+
     /**
      * Provides the factory for creating FavoritesViewModel instances.
      */
@@ -53,8 +68,12 @@ class AppContainer(context: Context) {
     }
 
     // Profile
+    private val profileApi by lazy {
+        NetworkModule.profileApi
+    }
+
     private val profileRepository by lazy {
-        ProfileRepositoryImpl()
+        ProfileRepositoryImpl(profileApi)
     }
 
     val getUserProfileUseCase by lazy {
