@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.ivetdev.store_mango.R
+import com.ivetdev.store_mango.feature.navigation.Screen
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 
 @Composable
@@ -24,17 +25,17 @@ fun BottomBar(
 ) {
     val items = listOf(
         Triple(
-            "Products",
+            Screen.Products.route,
             Icons.Outlined.Home,
             stringResource(R.string.navigation_products)
         ),
         Triple(
-            "Favorites",
+            Screen.Favorites.route,
             Icons.Outlined.FavoriteBorder,
             stringResource(R.string.navigation_favorites)
         ),
         Triple(
-            "Profile",
+            "profile",
             Icons.Outlined.PersonOutline,
             stringResource(R.string.navigation_profile)
         )
@@ -47,6 +48,7 @@ fun BottomBar(
             NavigationBarItem(
                 selected = selectedItem == route,
                 onClick = { onItemSelected(route) },
+                enabled = route != "profile",
                 icon = {
                     Icon(
                         imageVector = icon,

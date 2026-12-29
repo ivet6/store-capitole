@@ -8,6 +8,7 @@ import com.ivetdev.store_mango.feature.products.data.repository.ProductRepositor
 import com.ivetdev.store_mango.feature.products.domain.usecase.GetProductsUseCase
 import com.ivetdev.store_mango.feature.products.domain.usecase.ObserveFavoriteIdsUseCase
 import com.ivetdev.store_mango.feature.products.domain.usecase.ToggleFavoriteUseCase
+import com.ivetdev.store_mango.feature.products.presentation.favorites.FavoritesViewModelFactory
 
 class AppContainer(context: Context) {
 
@@ -35,5 +36,16 @@ class AppContainer(context: Context) {
 
     val toggleFavoriteUseCase by lazy {
         ToggleFavoriteUseCase(favoritesRepository)
+    }
+
+    /**
+     * Provides the factory for creating FavoritesViewModel instances.
+     */
+    val favoritesViewModelFactory by lazy {
+        FavoritesViewModelFactory(
+            getProductsUseCase = getProductsUseCase,
+            observeFavoriteIdsUseCase = observeFavoriteIdsUseCase,
+            toggleFavoriteUseCase = toggleFavoriteUseCase
+        )
     }
 }

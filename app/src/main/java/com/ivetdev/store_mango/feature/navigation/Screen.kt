@@ -1,3 +1,4 @@
+
 package com.ivetdev.store_mango.feature.navigation
 
 /**
@@ -9,6 +10,11 @@ sealed class Screen(val route: String) {
      * Main products listing destination.
      */
     data object Products : Screen("products")
+
+    /**
+     * Favorites listing destination.
+     */
+    data object Favorites : Screen("favorites")
 
     /**
      * Product detail destination.
