@@ -18,6 +18,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.ivetdev.store_mango.ui.theme.AppSpacing
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 
 @Composable
@@ -28,7 +29,7 @@ fun ProfileHeader(
 ) {
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppSpacing.m),
         verticalAlignment = Alignment.CenterVertically
     ) {
         val initials = name
@@ -54,7 +55,7 @@ fun ProfileHeader(
         }
 
         Column(
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.xxs)
         ) {
             Text(
                 text = name,
@@ -80,7 +81,7 @@ private fun ProfileHeaderLightPreview() {
             ProfileHeader(
                 name = "Alex Morgan",
                 email = "alex.morgan@example.com",
-                modifier = Modifier.padding(20.dp)
+                modifier = Modifier.padding(AppSpacing.m)
             )
         }
     }
@@ -98,7 +99,7 @@ private fun ProfileHeaderDarkPreview() {
             ProfileHeader(
                 name = "Alex Morgan",
                 email = "alex.morgan@example.com",
-                modifier = Modifier.padding(20.dp)
+                modifier = Modifier.padding(AppSpacing.m)
             )
         }
     }

@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChevronRight
@@ -33,13 +32,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.ivetdev.store_mango.R
 import com.ivetdev.store_mango.feature.profile.domain.model.User
 import com.ivetdev.store_mango.ui.components.AppTopBar
 import com.ivetdev.store_mango.ui.components.ErrorState
 import com.ivetdev.store_mango.ui.components.Loading
 import com.ivetdev.store_mango.ui.components.ProfileHeader
+import com.ivetdev.store_mango.ui.theme.AppShapes
+import com.ivetdev.store_mango.ui.theme.AppSpacing
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 
 @Composable
@@ -67,7 +67,7 @@ fun ProfileScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(24.dp),
+                    .padding(AppSpacing.l),
                 verticalArrangement = Arrangement.Center
             ) {
                 ErrorState(
@@ -95,8 +95,8 @@ private fun ProfileContent(
         )
 
         Column(
-            modifier = Modifier.padding(horizontal = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(24.dp)
+            modifier = Modifier.padding(horizontal = AppSpacing.m),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.l)
         ) {
             ProfileHeader(
                 name = user.fullName,
@@ -106,7 +106,7 @@ private fun ProfileContent(
             Card(
                 onClick = onFavoritesClick,
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(16.dp),
+                shape = AppShapes.l,
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.surfaceContainerLow
                 )
@@ -114,12 +114,12 @@ private fun ProfileContent(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(16.dp),
+                        .padding(AppSpacing.m),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.s),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
@@ -136,7 +136,7 @@ private fun ProfileContent(
 
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.xs)
                     ) {
                         Text(
                             text = favoriteCount.toString(),
@@ -152,8 +152,9 @@ private fun ProfileContent(
                     }
                 }
             }
+
             Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.s)
             ) {
                 Text(
                     text = stringResource(R.string.profile_personal_info),
@@ -183,7 +184,7 @@ private fun ProfileContent(
             }
 
             Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.s)
             ) {
                 Text(
                     text = stringResource(R.string.profile_address),
@@ -212,7 +213,7 @@ private fun ProfileContent(
                 }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(AppSpacing.xs))
         }
     }
 }
@@ -223,14 +224,14 @@ private fun InfoCard(
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = AppShapes.l,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow
         )
     ) {
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp)
+            modifier = Modifier.padding(AppSpacing.m),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.m)
         ) {
             content()
         }
@@ -245,7 +246,7 @@ private fun ProfileInfoRow(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(AppSpacing.s),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -256,7 +257,7 @@ private fun ProfileInfoRow(
 
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.xxxs)
         ) {
             Text(
                 text = label,

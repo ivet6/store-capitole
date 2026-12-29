@@ -17,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivetdev.store_mango.R
+import com.ivetdev.store_mango.ui.theme.AppSpacing
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 
 @Composable
@@ -29,7 +30,7 @@ fun AppTopBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 12.dp),
+            .padding(horizontal = 20.dp, vertical = AppSpacing.s),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(

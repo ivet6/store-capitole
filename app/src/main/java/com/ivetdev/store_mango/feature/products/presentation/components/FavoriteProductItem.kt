@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -21,6 +20,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.ivetdev.store_mango.feature.products.domain.model.Product
+import com.ivetdev.store_mango.ui.theme.AppShapes
+import com.ivetdev.store_mango.ui.theme.AppSpacing
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 import java.util.Locale
 
@@ -44,15 +45,15 @@ fun FavoriteProductItem(
             modifier = Modifier
                 .fillMaxWidth()
                 .clickable(onClick = onClick),
-            shape = RoundedCornerShape(16.dp),
+            shape = AppShapes.l,
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surface
             ),
             elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
         ) {
             Row(
-                modifier = Modifier.padding(12.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.padding(AppSpacing.s),
+                horizontalArrangement = Arrangement.spacedBy(AppSpacing.s),
                 verticalAlignment = Alignment.Top
             ) {
                 AsyncImage(
@@ -89,7 +90,7 @@ fun FavoriteProductItem(
                     )
 
                     Text(
-                        text = "★ ${String.format(java.util.Locale.ROOT, "%.1f", product.rating)} (${product.ratingCount})",
+                        text = "★ ${String.format(Locale.ROOT, "%.1f", product.rating)} (${product.ratingCount})",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -105,7 +106,6 @@ fun FavoriteProductItem(
         }
     }
 }
-
 
 @Preview(name = "Favorite Product - Light", showBackground = true)
 @Composable
@@ -124,7 +124,7 @@ private fun FavoriteProductItemLightPreview() {
             ),
             price = "€29.99",
             onClick = {},
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(AppSpacing.m),
             onDismiss = {}
         )
     }
@@ -151,7 +151,7 @@ private fun FavoriteProductItemDarkPreview() {
             ),
             price = "€29.99",
             onClick = {},
-            modifier = Modifier.padding(16.dp),
+            modifier = Modifier.padding(AppSpacing.m),
             onDismiss = {}
         )
     }

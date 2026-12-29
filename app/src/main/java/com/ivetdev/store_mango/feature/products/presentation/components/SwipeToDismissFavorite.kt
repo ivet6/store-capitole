@@ -1,11 +1,9 @@
-
 package com.ivetdev.store_mango.feature.products.presentation.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -19,7 +17,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
+import com.ivetdev.store_mango.ui.theme.AppShapes
+import com.ivetdev.store_mango.ui.theme.AppSpacing
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 
 /**
@@ -45,7 +44,7 @@ fun SwipeToDismissFavorite(
 
     SwipeToDismissBox(
         state = dismissState,
-        modifier = modifier .clip(RoundedCornerShape(16.dp)),
+        modifier = modifier.clip(shape = AppShapes.l,),
         enableDismissFromStartToEnd = false,
         enableDismissFromEndToStart = true,
         backgroundContent = {
@@ -53,7 +52,7 @@ fun SwipeToDismissFavorite(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(MaterialTheme.colorScheme.errorContainer)
-                    .padding(horizontal = 20.dp),
+                    .padding(horizontal = AppSpacing.m),
                 contentAlignment = Alignment.CenterEnd
             ) {
                 Icon(
@@ -75,7 +74,7 @@ private fun SwipeToDismissFavoriteLightPreview() {
     StoremangoTheme(darkTheme = false) {
         SwipeToDismissFavorite(
             onDismiss = {},
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(AppSpacing.m)
         ) {
             PreviewFavoriteContent()
         }
@@ -92,7 +91,7 @@ private fun SwipeToDismissFavoriteDarkPreview() {
     StoremangoTheme(darkTheme = true) {
         SwipeToDismissFavorite(
             onDismiss = {},
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(AppSpacing.m)
         ) {
             PreviewFavoriteContent()
         }
@@ -105,7 +104,7 @@ private fun PreviewFavoriteContent() {
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.surface)
-            .padding(24.dp),
+            .padding(AppSpacing.l),
         contentAlignment = Alignment.CenterStart
     ) {
         Icon(

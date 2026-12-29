@@ -36,6 +36,7 @@ import coil3.compose.AsyncImage
 import com.ivetdev.store_mango.R
 import com.ivetdev.store_mango.feature.products.domain.model.Product
 import com.ivetdev.store_mango.ui.components.FavoriteButton
+import com.ivetdev.store_mango.ui.theme.AppSpacing
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 import java.text.NumberFormat
 
@@ -91,8 +92,8 @@ fun ProductDetailScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(AppSpacing.m),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.m)
         ) {
 
             // Product image
@@ -100,7 +101,7 @@ fun ProductDetailScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(300.dp),
-                shape = RoundedCornerShape(20.dp),
+                shape = RoundedCornerShape(AppSpacing.xl),
                 color = MaterialTheme.colorScheme.surfaceVariant
             ) {
                 AsyncImage(
@@ -131,7 +132,7 @@ fun ProductDetailScreen(
             // Rating information
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(AppSpacing.xxs)
             ) {
                 Icon(
                     imageVector = Icons.Outlined.Star,
@@ -171,7 +172,7 @@ fun ProductDetailScreen(
 
             // Product description
             Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.xs)
             ) {
                 Text(
                     text = stringResource(
@@ -190,7 +191,6 @@ fun ProductDetailScreen(
         }
     }
 }
-
 
 private val previewProduct = Product(
     id = 1,

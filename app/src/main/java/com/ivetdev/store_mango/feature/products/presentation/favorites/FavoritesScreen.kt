@@ -1,4 +1,3 @@
-
 package com.ivetdev.store_mango.feature.products.presentation.favorites
 
 import androidx.compose.foundation.layout.Arrangement
@@ -26,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ivetdev.store_mango.R
 import com.ivetdev.store_mango.feature.products.domain.model.Product
@@ -35,6 +33,7 @@ import com.ivetdev.store_mango.ui.components.AppTopBar
 import com.ivetdev.store_mango.ui.components.EmptyState
 import com.ivetdev.store_mango.ui.components.Loading
 import com.ivetdev.store_mango.ui.components.SearchBar
+import com.ivetdev.store_mango.ui.theme.AppSpacing
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -75,9 +74,9 @@ fun FavoritesScreen(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
-                    .padding(top = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                    .padding(horizontal = AppSpacing.m)
+                    .padding(top = AppSpacing.xs),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.s)
             ) {
                 SearchBar(
                     query = searchQuery,
@@ -147,8 +146,8 @@ fun FavoritesScreen(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 8.dp)
+                .padding(horizontal = AppSpacing.m)
+                .padding(bottom = AppSpacing.xs)
         )
     }
 }
@@ -166,8 +165,8 @@ private fun ColumnScope.FavoriteProductsList(
         modifier = Modifier
             .fillMaxWidth()
             .weight(1f),
-        contentPadding = PaddingValues(bottom = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        contentPadding = PaddingValues(bottom = AppSpacing.xs),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.s)
     ) {
         items(
             items = products,
@@ -240,9 +239,9 @@ private fun FavoritesPreviewContent() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp)
-            .padding(top = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+            .padding(horizontal = AppSpacing.m)
+            .padding(top = AppSpacing.s),
+        verticalArrangement = Arrangement.spacedBy(AppSpacing.m)
     ) {
         Text(
             text = "My favorites",
@@ -258,7 +257,7 @@ private fun FavoritesPreviewContent() {
 
         LazyColumn(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.s)
         ) {
             items(products, key = { it.id }) { product ->
                 FavoriteProductItem(

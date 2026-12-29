@@ -3,7 +3,6 @@ package com.ivetdev.store_mango.ui.components
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
@@ -12,6 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ivetdev.store_mango.ui.theme.Forest
+import com.ivetdev.store_mango.ui.theme.AppShapes
+import com.ivetdev.store_mango.ui.theme.AppSpacing
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 import com.ivetdev.store_mango.ui.theme.White
 
@@ -28,7 +29,7 @@ fun AppButton(
             .fillMaxWidth()
             .height(52.dp),
         enabled = enabled,
-        shape = RoundedCornerShape(14.dp),
+        shape = AppShapes.m,
         colors = ButtonDefaults.buttonColors(
             containerColor = Forest,
             contentColor = White
@@ -45,7 +46,7 @@ private fun AppButtonLightPreview() {
         AppButton(
             text = "Explore products",
             onClick = {},
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(AppSpacing.m)
         )
     }
 }
@@ -61,7 +62,7 @@ private fun AppButtonDarkPreview() {
         AppButton(
             text = "Explore products",
             onClick = {},
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(AppSpacing.m)
         )
     }
 }
