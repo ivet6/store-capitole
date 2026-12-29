@@ -4,6 +4,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -22,17 +23,20 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.ivetdev.store_mango.R
 import com.ivetdev.store_mango.feature.products.domain.model.Product
 import com.ivetdev.store_mango.ui.components.FavoriteButton
+import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 import java.text.NumberFormat
 
 /**
@@ -73,7 +77,11 @@ fun ProductDetailScreen(
                         isFavorite = isFavorite,
                         onClick = onFavoriteClick
                     )
-                }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.background
+                ),
+                windowInsets = WindowInsets(0, 0, 0, 0)
             )
         }
     ) { innerPadding ->
@@ -180,5 +188,57 @@ fun ProductDetailScreen(
                 )
             }
         }
+    }
+}
+
+
+private val previewProduct = Product(
+    id = 1,
+    title = "Samsung Galaxy Headphones",
+    price = 89.99,
+    description = """
+        Wireless headphones with premium sound quality,
+        active noise cancellation and comfortable design.
+
+        Perfect for everyday use, travelling and listening
+        to your favourite music.
+    """.trimIndent(),
+    category = "Electronics",
+    imageUrl = "",
+    rating = 4.5,
+    ratingCount = 120
+)
+
+@Preview(
+    name = "Product Detail - Not Favorite",
+    showBackground = true,
+    showSystemUi = true
+)
+@Composable
+private fun ProductDetailPreview() {
+    StoremangoTheme {
+        ProductDetailScreen(
+            product = previewProduct,
+            isFavorite = false,
+            onFavoriteClick = {},
+            onBackClick = {}
+        )
+    }
+}
+
+@Preview(
+    name = "Product Detail - Favorite",
+    showBackground = true,
+    showSystemUi = true
+)
+@Composable
+private fun ProductDetailFavoritePreview() {
+    StoremangoTheme {
+        ProductDetailScreen(
+            product = previewProduct,
+            isFavorite = true,
+            onFavoriteClick = {},
+            onBackClick = {}
+        )
     }
 }
