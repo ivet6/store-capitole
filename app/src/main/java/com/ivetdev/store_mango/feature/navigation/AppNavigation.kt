@@ -1,4 +1,3 @@
-
 package com.ivetdev.store_mango.feature.navigation
 
 import androidx.compose.foundation.layout.padding
@@ -20,6 +19,8 @@ import com.ivetdev.store_mango.feature.products.presentation.ProductsUiState
 import com.ivetdev.store_mango.feature.products.presentation.ProductsViewModel
 import com.ivetdev.store_mango.feature.products.presentation.favorites.FavoritesScreen
 import com.ivetdev.store_mango.feature.products.presentation.favorites.FavoritesViewModel
+import com.ivetdev.store_mango.feature.profile.presentation.ProfileScreen
+import com.ivetdev.store_mango.feature.profile.presentation.ProfileViewModel
 import com.ivetdev.store_mango.ui.components.BottomBar
 import com.ivetdev.store_mango.ui.components.EmptyState
 
@@ -32,7 +33,8 @@ import com.ivetdev.store_mango.ui.components.EmptyState
 @Composable
 fun AppNavigation(
     viewModel: ProductsViewModel,
-    favoritesViewModel: FavoritesViewModel
+    favoritesViewModel: FavoritesViewModel,
+    profileViewModel: ProfileViewModel
 ) {
     val navController = rememberNavController()
 
@@ -41,8 +43,10 @@ fun AppNavigation(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
 
-    val showBottomBar = currentRoute == Screen.Products.route ||
-            currentRoute == Screen.Favorites.route
+    val showBottomBar =
+        currentRoute == Screen.Products.route ||
+                currentRoute == Screen.Favorites.route ||
+                currentRoute == Screen.Profile.route
 
     Scaffold(
         bottomBar = {
@@ -69,6 +73,7 @@ fun AppNavigation(
             modifier = Modifier.padding(innerPadding)
         ) {
 
+            //PRODUCTS
             composable(Screen.Products.route) {
                 ProductsScreen(
                     viewModel = viewModel,
@@ -80,6 +85,7 @@ fun AppNavigation(
                 )
             }
 
+            //FAVORITES
             composable(Screen.Favorites.route) {
                 FavoritesScreen(
                     viewModel = favoritesViewModel,
@@ -91,6 +97,7 @@ fun AppNavigation(
                 )
             }
 
+            //DETAIL PRODUCT
             composable(
                 route = Screen.ProductDetail.route,
                 arguments = listOf(
@@ -130,6 +137,19 @@ fun AppNavigation(
                         )
                     )
                 }
+            }
+
+            //PROFILE
+            composable(Screen.Profile.route) {
+                ProfileScreen(
+                    viewModel = profileViewModel,
+                    favoriteCount = favoriteIds.size,
+                    onFavoritesClick = {
+                        navController.navigate(Screen.Favorites.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                )
             }
         }
     }

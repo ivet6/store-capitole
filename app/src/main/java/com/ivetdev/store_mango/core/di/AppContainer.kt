@@ -9,6 +9,9 @@ import com.ivetdev.store_mango.feature.products.domain.usecase.GetProductsUseCas
 import com.ivetdev.store_mango.feature.products.domain.usecase.ObserveFavoriteIdsUseCase
 import com.ivetdev.store_mango.feature.products.domain.usecase.ToggleFavoriteUseCase
 import com.ivetdev.store_mango.feature.products.presentation.favorites.FavoritesViewModelFactory
+import com.ivetdev.store_mango.feature.profile.data.repository.ProfileRepositoryImpl
+import com.ivetdev.store_mango.feature.profile.domain.usecase.GetUserProfileUseCase
+import com.ivetdev.store_mango.feature.profile.presentation.ProfileViewModelFactory
 
 class AppContainer(context: Context) {
 
@@ -46,6 +49,21 @@ class AppContainer(context: Context) {
             getProductsUseCase = getProductsUseCase,
             observeFavoriteIdsUseCase = observeFavoriteIdsUseCase,
             toggleFavoriteUseCase = toggleFavoriteUseCase
+        )
+    }
+
+    // Profile
+    private val profileRepository by lazy {
+        ProfileRepositoryImpl()
+    }
+
+    val getUserProfileUseCase by lazy {
+        GetUserProfileUseCase(profileRepository)
+    }
+
+    val profileViewModelFactory by lazy {
+        ProfileViewModelFactory(
+            getUserProfileUseCase = getUserProfileUseCase
         )
     }
 }

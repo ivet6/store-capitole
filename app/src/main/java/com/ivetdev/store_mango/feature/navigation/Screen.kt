@@ -1,4 +1,3 @@
-
 package com.ivetdev.store_mango.feature.navigation
 
 /**
@@ -29,4 +28,9 @@ sealed class Screen(val route: String) {
             return "product_detail/$productId"
         }
     }
+
+    /**
+     * Profile detail.
+     **/
+    data object Profile : Screen("profile")
 }

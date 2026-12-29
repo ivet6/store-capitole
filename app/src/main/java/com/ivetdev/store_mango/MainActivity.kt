@@ -1,4 +1,3 @@
-
 package com.ivetdev.store_mango
 
 import android.os.Bundle
@@ -6,18 +5,19 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModelProvider
 import com.ivetdev.store_mango.feature.navigation.AppNavigation
 import com.ivetdev.store_mango.feature.products.presentation.ProductsViewModel
 import com.ivetdev.store_mango.feature.products.presentation.ProductsViewModelFactory
 import com.ivetdev.store_mango.feature.products.presentation.favorites.FavoritesViewModel
+import com.ivetdev.store_mango.feature.profile.presentation.ProfileViewModel
 import com.ivetdev.store_mango.ui.theme.StoremangoTheme
 
 class MainActivity : ComponentActivity() {
 
     private lateinit var productsViewModel: ProductsViewModel
     private lateinit var favoritesViewModel: FavoritesViewModel
+    private lateinit var profileViewModel: ProfileViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,11 +48,18 @@ class MainActivity : ComponentActivity() {
             appContainer.favoritesViewModelFactory
         )[FavoritesViewModel::class.java]
 
+        profileViewModel = ViewModelProvider(
+            this,
+            appContainer.profileViewModelFactory
+        )[ProfileViewModel::class.java]
+
+
         setContent {
             StoremangoTheme {
                 AppNavigation(
                     viewModel = productsViewModel,
-                    favoritesViewModel = favoritesViewModel
+                    favoritesViewModel = favoritesViewModel,
+                    profileViewModel = profileViewModel
                 )
             }
         }

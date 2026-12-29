@@ -35,7 +35,7 @@ fun BottomBar(
             stringResource(R.string.navigation_favorites)
         ),
         Triple(
-            "profile",
+            Screen.Profile.route,
             Icons.Outlined.PersonOutline,
             stringResource(R.string.navigation_profile)
         )
@@ -48,7 +48,6 @@ fun BottomBar(
             NavigationBarItem(
                 selected = selectedItem == route,
                 onClick = { onItemSelected(route) },
-                enabled = route != "profile",
                 icon = {
                     Icon(
                         imageVector = icon,

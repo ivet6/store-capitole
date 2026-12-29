@@ -42,4 +42,18 @@
     <string name="favorite_removed">Removed from favorites</string>
     <string name="undo">Undo</string>
 
+
+    <!-- Profile -->
+    <string name="profile_title">My profile</string>
+    <string name="profile_personal_info">Personal information</string>
+    <string name="profile_username">Username</string>
+    <string name="profile_email">Email</string>
+    <string name="profile_phone">Phone</string>
+    <string name="profile_address">Address</string>
+    <string name="profile_street">Street</string>
+    <string name="profile_city">City</string>
+    <string name="profile_zipcode">Postal code</string>
+    <string name="profile_error">Unable to load your profile. Please try again.</string>
+    <string name="profile_favorites">Favorite products</string>
+
 </resources>

@@ -1,6 +1,7 @@
 package com.ivetdev.store_mango.core.network
 
 import com.ivetdev.store_mango.feature.products.data.remote.ProductApi
+import com.ivetdev.store_mango.feature.profile.data.remote.ProfileApi
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -46,4 +47,5 @@ object NetworkModule {
 
 
     val productApi: ProductApi by lazy { retrofit.create(ProductApi::class.java) }
+    val profileApi: ProfileApi by lazy { retrofit.create(ProfileApi::class.java) }
 }
