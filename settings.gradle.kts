@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "store-mango"
+rootProject.name = "store"
 include(":app")
  
