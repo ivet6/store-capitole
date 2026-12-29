@@ -1,10 +1,12 @@
 
 package com.ivetdev.store_mango.ui.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 
 private val LightColorScheme = lightColorScheme(
     primary = Forest,
@@ -47,18 +49,18 @@ private val DarkColorScheme = darkColorScheme(
     surface = Forest,
     onSurface = WarmCream,
 
-    surfaceVariant = Forest,
-    onSurfaceVariant = Sand,
+    surfaceVariant = Color(0xFF35463B),
+    onSurfaceVariant = Color(0xFFD0D8CD),
 
-    outline = MutedText,
+    outline = Color(0xFF66776A),
 
-    error = ErrorRed,
-    onError = White
+    error = Color(0xFFEF9A9A),
+    onError = DarkForest
 )
 
 @Composable
 fun StoremangoTheme(
-    darkTheme: Boolean = false,
+    darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
     val colorScheme = if (darkTheme) {
