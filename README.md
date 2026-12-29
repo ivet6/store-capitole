@@ -1,8 +1,8 @@
-# Store Mango
+# Store
 
 A modern Android shopping application built with **Kotlin** and **Jetpack Compose**, following Clean Architecture principles and MVVM.
 
-Store Mango provides a simple shopping experience where users can browse products, view product details, manage their favorites and access their profile.
+Store provides a simple shopping experience where users can browse products, view product details, manage their favorites and access their profile.
 
 ## Features
 
@@ -47,7 +47,7 @@ Dependencies are managed through a manual dependency injection approach using `A
 ### Project Structure
 
 ```text
-com.ivetdev.store_mango/
+com.ivetdev.store/
 │
 ├── core/
 │   ├── datastore/
@@ -100,7 +100,7 @@ The application uses [Fake Store API](https://fakestoreapi.com/) to retrieve pro
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/ivet6/store-mango.git
+git clone https://github.com/ivet6/store.git
 ```
 
 2. Open the project in Android Studio.
@@ -153,4 +153,4 @@ GitHub: [@ivet6](https://github.com/ivet6)
 
 ---
 
-*Store Mango — Android application developed as a technical project.*
+*Store — Android application developed as a technical project.*
