@@ -32,15 +32,9 @@ class MainActivity : ComponentActivity() {
         val appContainer =
             (application as StoreApplication).appContainer
 
-        val productsFactory = ProductsViewModelFactory(
-            getProductsUseCase = appContainer.getProductsUseCase,
-            observeFavoriteIdsUseCase = appContainer.observeFavoriteIdsUseCase,
-            toggleFavoriteUseCase = appContainer.toggleFavoriteUseCase
-        )
-
         productsViewModel = ViewModelProvider(
             this,
-            productsFactory
+            appContainer.productsViewModelFactory
         )[ProductsViewModel::class.java]
 
         favoritesViewModel = ViewModelProvider(

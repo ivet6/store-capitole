@@ -55,6 +55,9 @@ fun FavoritesScreen(
 
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
+    val snackbarJob = remember {
+        androidx.compose.runtime.mutableStateOf<kotlinx.coroutines.Job?>(null)
+    }
 
     val removedMessage = stringResource(R.string.favorite_removed)
     val undoLabel = stringResource(R.string.undo)
@@ -116,9 +119,14 @@ fun FavoritesScreen(
                                 products = state.products,
                                 onProductClick = onProductClick,
                                 onRemoveFavorite = { product ->
+                                    // Cancel the previous Snackbar.
+                                    snackbarJob.value?.cancel()
+
+                                    // Remove the selected favorite.
                                     viewModel.removeFavorite(product)
 
-                                    coroutineScope.launch {
+                                    // Show a new Snackbar for this removal.
+                                    snackbarJob.value = coroutineScope.launch {
                                         val result = snackbarHostState.showSnackbar(
                                             message = removedMessage,
                                             actionLabel = undoLabel,

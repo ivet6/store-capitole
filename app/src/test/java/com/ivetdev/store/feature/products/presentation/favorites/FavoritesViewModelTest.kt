@@ -340,4 +340,37 @@ class FavoritesViewModelTest {
 
             assertEquals("", viewModel.searchQuery.value)
         }
+
+    @Test
+    fun `undo restores only the most recently removed favorite`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+
+            val viewModel = createViewModel(
+                productRepository = FakeProductRepository(
+                    products = listOf(sampleProduct, secondProduct)
+                ),
+                favoritesRepository = FakeFavoritesRepository(
+                    initialFavoriteIds = setOf(1, 2)
+                )
+            )
+
+            runCurrent()
+
+            // Remove first product.
+            viewModel.removeFavorite(sampleProduct)
+            runCurrent()
+
+            // Remove second product.
+            viewModel.removeFavorite(secondProduct)
+            runCurrent()
+
+            // Undo the most recent removal.
+            viewModel.undoRemoval()
+            runCurrent()
+
+            assertEquals(
+                FavoritesUiState.Success(listOf(secondProduct)),
+                viewModel.uiState.value
+            )
+        }
 }

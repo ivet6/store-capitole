@@ -75,19 +75,15 @@ class FavoritesViewModel(
     private fun updateUiState(products: List<Product>) {
         favoriteProducts = products
 
-        if (products.isEmpty()) {
+        if (favoriteProducts.isEmpty()) {
             _uiState.value = FavoritesUiState.Empty
             return
         }
 
         val query = _searchQuery.value.trim()
 
-        val filteredProducts = if (query.isBlank()) {
-            favoriteProducts
-        } else {
-            favoriteProducts.filter { product ->
-                product.title.contains(query, ignoreCase = true)
-            }
+        val filteredProducts = favoriteProducts.filter { product ->
+            product.title.contains(query, ignoreCase = true)
         }
 
         _uiState.value = FavoritesUiState.Success(filteredProducts)
