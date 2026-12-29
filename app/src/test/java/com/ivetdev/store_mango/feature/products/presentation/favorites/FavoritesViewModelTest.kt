@@ -331,4 +331,13 @@ class FavoritesViewModelTest {
                 viewModel.uiState.value
             )
         }
+
+    @Test
+    fun `searchQuery initially is empty`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+
+            val viewModel = createViewModel()
+
+            assertEquals("", viewModel.searchQuery.value)
+        }
 }
